@@ -1,0 +1,50 @@
+═══════════════════════════════════════════════════════════
+                    BONUS FEATURES
+═══════════════════════════════════════════════════════════
+
+1. Automatic Memory Management: Use STL/Smart Pointers
+   • All dynamic memory is managed using std::shared_ptr and std::unique_ptr
+   • No manual memory management (new/delete) required
+   • Prevents memory leaks and ensures proper resource cleanup
+   • Smart pointers used throughout: Board, Level, Block, Player objects
+
+2. Raw Keyboard Input Support
+   • Real-time keyboard input using X11 event handling
+   • Multiple control schemes supported:
+     - Arrow keys: ← → ↓ (move), ↑ (rotate CW)
+     - WASD keys: W (rotate), A/D (left/right), S (down)
+     - Z/X keys: Z (rotate CCW), X (rotate CW)
+     - Space/Enter: Hard drop
+     - H/C: Hold block
+     - +/-: Level up/down
+     - R: Restart, Q/Esc: Quit
+   • Non-blocking input allows smooth gameplay in graphics mode
+   • Flexible input modes via command-line flags:
+     - Default: Graphics mode uses X11 keyboard events only
+     - `-enableStdin` or `-disableKey`: Enables command-line input in graphics mode
+     - Allows users to choose between keyboard shortcuts or text commands
+   • Works alongside command-line input for maximum flexibility
+
+3. Phantom Block: Predict Falling Position
+   • Visual preview showing where the current block will land
+   • Displays a ghost/phantom outline of the block at its final position
+   • Helps players plan moves and optimize placement
+   • Automatically calculated based on current block position and board state
+
+4. Held Block Feature: Save Block for Later Use
+   • Players can hold the current block and use it later
+   • Press H or C key to hold the current block
+   • Held block can be swapped with current block on next turn
+   • Strategic feature: save useful blocks (like I-block) for optimal placement
+   • Can only be used once per turn and only at spawn position
+
+5. Multiple Simultaneous Effects: Decorator Pattern Implementation
+   • Players can have multiple special effects applied at the same time
+   • Effects can be stacked using the Decorator pattern:
+     - Blind Effect: Hides the bottom rows of the board
+     - Heavy Effect: Blocks drop 2 extra rows after movement/rotation
+     - Force Effect: Forces opponent to use a specific block type
+   • Effects are composable and can be combined (e.g., Blind + Heavy)
+   • Each effect decorator wraps the player, allowing flexible effect combinations
+
+═══════════════════════════════════════════════════════════
